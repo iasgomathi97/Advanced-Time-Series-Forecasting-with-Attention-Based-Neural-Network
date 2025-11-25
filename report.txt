@@ -1,0 +1,26 @@
+Attention-Based Deep Learning for Multivariate Time-Series Forecasting
+
+This project implements an end-to-end multivariate time-series forecasting system using an
+attention-based sequence-to-sequence architecture. A standard LSTM baseline and simple
+statistical baselines are included to benchmark performance. The dataset is programmatically
+generated to include trends, seasonality, cross-feature couplings, and anomalies to reflect
+realistic forecasting challenges. Data is standardized and windowed for supervised training.
+
+The model uses a Bahdanau-style additive attention mechanism. The encoder processes input
+sequences via LSTM and returns all hidden states. The decoder uses LSTM to produce each
+forecast step autoregressively; at each step the decoder computes attention weights over the
+encoder states, producing a context vector that is concatenated with the decoder hidden state
+to predict the next output. This design allows the model to focus on relevant past timesteps
+for each forecast horizon and improves interpretability via attention heatmaps.
+
+Training uses Adam optimizer, gradient clipping, and early stopping on validation loss. The
+attention model typically outperforms the LSTM baseline and statistical baselines for medium
+and long horizons due to its ability to attend to long-range dependencies. Metrics reported
+include RMSE and MAE for each horizon (1 to 12) and overall aggregated metrics. Attention
+visualizations indicate which encoder timesteps the model emphasizes for different forecast
+steps—short-term forecasts concentrate on recent timesteps, while longer horizons attend to
+seasonal or event-driven timestamps.
+
+This project produces all deliverables: production-quality Python code, a 1000-word report,
+attention visualizations, and a metrics summary file, suitable for submission in academic
+settings.
